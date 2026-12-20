@@ -897,49 +897,6 @@ const jsonLd = JSON.stringify({
     color: var(--text-subtle);
   }
 
-  /* Code-Box */
-  .lt-codebox {
-    border: 2px dashed var(--highlight);
-    border-radius: var(--radius-lg);
-    padding: 1.5rem;
-    text-align: center;
-    background: var(--accent-soft);
-    margin-bottom: 1rem;
-  }
-
-  .lt-codebox .lt-label {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  .lt-code {
-    font-size: clamp(1.6rem, 1.2rem + 2vw, 2.1rem);
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    color: var(--highlight);
-    margin: 0.4rem 0 0.8rem;
-    word-break: break-all;
-  }
-
-  .lt-copy {
-    background: var(--bg-card);
-    border: 1px solid var(--border-strong);
-    color: var(--text-muted);
-    border-radius: var(--radius-pill);
-    padding: 0.5rem 1.1rem;
-    font: inherit;
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .lt-copy:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
 
   .lt-fine {
     font-size: 0.85rem;
@@ -1347,11 +1304,6 @@ const jsonLd = JSON.stringify({
     color: var(--text);
   }
 
-  .lt-store .lt-codebox {
-    background: var(--bg-card);
-    max-width: 26rem;
-    margin-inline: auto;
-  }
 
   .lt-store .btn {
     margin-inline: auto;
@@ -2055,6 +2007,11 @@ const jsonLd = JSON.stringify({
     'Letzte',
   ];
 
+  /* `kennung` war fruehers ein Rabattcode, der im Ergebnis stand. Die Codes
+     gibt es nicht mehr, der Wert bleibt aber als Kennung des Profils: Er
+     geht an die Statistik und an den 7-Tage-Plan-Versand, und die alten
+     Werte beizubehalten haelt die bisherigen Daten vergleichbar. Nirgends
+     sichtbar. */
   const PROFILES = {
     koenner: {
       name: 'Der stille Könner',
@@ -2064,7 +2021,7 @@ const jsonLd = JSON.stringify({
         'Du arbeitest gründlich und verstehst Zusammenhänge wirklich — du bist keiner, der auswendig lernt, ohne zu kapieren. Beim Lesen hast du selten das Gefühl, etwas nicht zu verstehen.',
       cost: 'Schriftlich fällt das kaum auf, weil du Zeit zum Sortieren hast. Mündlich kostet es dich ganze Notenstufen — und zwar bei Stoff, den du eigentlich beherrschst.',
       featureTitle: 'Test yourself — auf jeder Karteikarte',
-      code: 'MUENDLICH',
+      kennung: 'MUENDLICH',
     },
     sammler: {
       name: 'Der Sammler',
@@ -2074,7 +2031,7 @@ const jsonLd = JSON.stringify({
         'Dir entgeht nichts. Du hast jede Folie, jedes Skript, jede Mitschrift — wenn es darauf ankommt, findest du die Quelle. Das ist mehr, als die meisten von sich behaupten können.',
       cost: 'Du verbringst die Tage vor der Prüfung damit, deinen eigenen Bestand zu sichten statt zu lernen. Der Stoff bleibt bis zuletzt eine Menge, kein Inhalt.',
       featureTitle: 'Octas KI-Agent auf deinen eigenen Unterlagen',
-      code: 'ORDNUNG',
+      kennung: 'ORDNUNG',
     },
     markierer: {
       name: 'Der Markierer',
@@ -2084,7 +2041,7 @@ const jsonLd = JSON.stringify({
         'Du bist fleißig und bleibst dran — du gehörst nicht zu denen, die es einfach schleifen lassen. Die investierte Zeit ist da, sie zahlt nur nicht ein.',
       cost: 'Du lernst doppelt so lange wie nötig für ein Ergebnis, das sich beim Lernen gut und in der Prüfung schlecht anfühlt.',
       featureTitle: 'Octas Karteikarten und Quizze',
-      code: 'ABRUF',
+      kennung: 'ABRUF',
     },
     ueberfordert: {
       name: 'Der Überforderte',
@@ -2094,7 +2051,7 @@ const jsonLd = JSON.stringify({
         'Du willst es richtig machen. Genau deshalb bleibst du am Anfang stehen — du fängst nicht einfach irgendwo an, weil dir klar ist, dass die Reihenfolge zählt.',
       cost: 'Du beginnst dieselben drei Kapitel immer wieder und kommst nie zu den hinteren. Am Ende hast du das Falsche gelernt, nicht zu wenig.',
       featureTitle: 'Octas Lernplan',
-      code: 'STARTPUNKT',
+      kennung: 'STARTPUNKT',
     },
     einzel: {
       name: 'Der Einzelkämpfer',
@@ -2104,7 +2061,7 @@ const jsonLd = JSON.stringify({
         'Du kannst konzentriert allein arbeiten — das können viele nicht. Wenn du einmal drin bist, brauchst du niemanden, der dich bei Laune hält.',
       cost: 'Deine guten Wochen sind richtig gut. Nur folgen darauf zuverlässig zwei, in denen nichts passiert — und die fallen dir erst kurz vor der Prüfung auf.',
       featureTitle: 'Octas Tribes',
-      code: 'TRIBE',
+      kennung: 'TRIBE',
     },
     sprinter: {
       name: 'Der Sprinter',
@@ -2114,7 +2071,7 @@ const jsonLd = JSON.stringify({
         'Du funktionierst unter Druck, und zwar erstaunlich gut. Was andere in drei Wochen tun, ziehst du in drei Tagen durch — das ist eine echte Fähigkeit.',
       cost: 'Es rächt sich nicht in dieser Prüfung, sondern in der nächsten, die darauf aufbaut. Und im Mündlichen, wo Stoff aus dem letzten Semester vorausgesetzt wird.',
       featureTitle: 'Octas Lernplan mit Wiederholungslogik',
-      code: 'RHYTHMUS',
+      kennung: 'RHYTHMUS',
     },
   };
 
@@ -3038,13 +2995,8 @@ const jsonLd = JSON.stringify({
           Eine <button class="lt-link" type="button" onclick="openWaitlist()">Android-Version</button>
           ist in Arbeit.
         </p>
-        <div class="lt-codebox">
-          <div class="lt-label">Dein Gratismonat als ${p.short}</div>
-          <div class="lt-code" id="thecode">${p.code}</div>
-          <button class="lt-copy" type="button" onclick="copyCode()">Code kopieren</button>
-        </div>
         <a class="btn lt-btn-block" href="${storeLink(fach)}" target="_blank" rel="noopener"
-           onclick="armShare();if(window.plausible)plausible('store_klick',{props:{code:'${p.code}',fach:fach}})">Octa im App Store laden</a>
+           onclick="armShare();if(window.plausible)plausible('store_klick',{props:{profil:'${p.kennung}',fach:fach}})">Octa im App Store laden</a>
       </div>
 
       <div class="lt-nudge" id="sharenudge" hidden>
@@ -3064,7 +3016,7 @@ const jsonLd = JSON.stringify({
            <input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="du@beispiel.de">
            <label for="exam">Nächste Prüfung (optional)</label>
            <input id="exam" type="date">
-           <button class="btn btn--ghost lt-btn-block" type="button" onclick="sendMail('${p.code}')">Plan schicken</button>
+           <button class="btn btn--ghost lt-btn-block" type="button" onclick="sendMail('${p.kennung}')">Plan schicken</button>
            <p class="lt-fine">Nur für den Plan und Erinnerungen zu deiner Prüfung. Jederzeit abbestellbar.</p>
          </div>`
       : '';
@@ -3336,16 +3288,8 @@ const jsonLd = JSON.stringify({
     if (e.target.id === 'waitlist') closeWaitlist();
   });
 
-  function copyCode() {
-    const code = el('thecode').textContent;
-    navigator.clipboard.writeText(code).then(() => {
-      const b = document.querySelector('.lt-copy');
-      b.textContent = 'Kopiert';
-      setTimeout(() => (b.textContent = 'Code kopieren'), 1800);
-    });
-  }
 
-  function sendMail(code) {
+  function sendMail(kennung) {
     const mail = el('mail').value.trim();
     if (!/^\S+@\S+\.\S+$/.test(mail)) {
       el('mail').style.borderColor = '#E5177B';
@@ -3355,7 +3299,7 @@ const jsonLd = JSON.stringify({
     const payload = {
       email: mail,
       pruefung: el('exam').value || null,
-      profil: code,
+      profil: kennung,
       plattform: isIOS ? 'ios' : 'andere',
       antworten: picks,
     };

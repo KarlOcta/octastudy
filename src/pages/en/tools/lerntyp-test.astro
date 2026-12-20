@@ -849,49 +849,6 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     color: var(--text-subtle);
   }
 
-  /* Code-Box */
-  .lt-codebox {
-    border: 2px dashed var(--highlight);
-    border-radius: var(--radius-lg);
-    padding: 1.5rem;
-    text-align: center;
-    background: var(--accent-soft);
-    margin-bottom: 1rem;
-  }
-
-  .lt-codebox .lt-label {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  .lt-code {
-    font-size: clamp(1.6rem, 1.2rem + 2vw, 2.1rem);
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    color: var(--highlight);
-    margin: 0.4rem 0 0.8rem;
-    word-break: break-all;
-  }
-
-  .lt-copy {
-    background: var(--bg-card);
-    border: 1px solid var(--border-strong);
-    color: var(--text-muted);
-    border-radius: var(--radius-pill);
-    padding: 0.5rem 1.1rem;
-    font: inherit;
-    font-size: 0.88rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .lt-copy:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
 
   .lt-fine {
     font-size: 0.85rem;
@@ -1299,11 +1256,6 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     color: var(--text);
   }
 
-  .lt-store .lt-codebox {
-    background: var(--bg-card);
-    max-width: 26rem;
-    margin-inline: auto;
-  }
 
   .lt-store .btn {
     margin-inline: auto;
@@ -1947,6 +1899,10 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     'Last one',
   ];
 
+  /* `kennung` used to be a discount code shown in the result. The codes are
+     gone; the value stays as the profile's identifier — it goes to the stats
+     and to the 7-day-plan mailer, and keeping the old values keeps the
+     existing data comparable. Not shown anywhere. */
   const PROFILES = {
     koenner: {
       name: 'The Quiet Achiever',
@@ -1956,7 +1912,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         "You work thoroughly and really understand how things connect — you're not someone who memorizes without understanding. When you read, you rarely feel like something doesn't click.",
       cost: "In writing, this barely shows, because you have time to organize your thoughts. Out loud, it costs you whole letter grades — on material you actually know.",
       featureTitle: '"Test yourself" — right on every flashcard',
-      code: 'SPEAKUP',
+      kennung: 'SPEAKUP',
     },
     sammler: {
       name: 'The Collector',
@@ -1966,7 +1922,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         "Nothing slips past you. You have every slide, every handout, every note — when it counts, you can find the source. That's more than most people can say.",
       cost: 'You spend the days before the exam sorting through your own archive instead of studying. The material stays a pile, not content, right up to the end.',
       featureTitle: "Octa's AI agent, working on your own materials",
-      code: 'GETORGANIZED',
+      kennung: 'GETORGANIZED',
     },
     markierer: {
       name: 'The Highlighter',
@@ -1976,7 +1932,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         "You're hardworking and you stick with it — you're not someone who just lets things slide. The time you put in is real, it just isn't paying off.",
       cost: "You study twice as long as necessary for a result that feels great while studying and falls apart on exam day.",
       featureTitle: "Octa's flashcards and quizzes",
-      code: 'RECALL',
+      kennung: 'RECALL',
     },
     ueberfordert: {
       name: 'The Overwhelmed',
@@ -1986,7 +1942,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         "You want to do it right. That's exactly why you get stuck at the beginning — you don't just start anywhere, because you know the order matters.",
       cost: "You keep starting the same three chapters over and over and never reach the later ones. In the end you studied the wrong things, not too little.",
       featureTitle: "Octa's study plan",
-      code: 'STARTHERE',
+      kennung: 'STARTHERE',
     },
     einzel: {
       name: 'The Lone Wolf',
@@ -1996,7 +1952,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         "You can work alone and stay focused — a lot of people can't. Once you're in, you don't need anyone keeping you motivated.",
       cost: "Your good weeks are really good. They're just reliably followed by two weeks where nothing happens — and you don't notice until right before the exam.",
       featureTitle: "Octa's Tribes",
-      code: 'TRIBES',
+      kennung: 'TRIBES',
     },
     sprinter: {
       name: 'The Sprinter',
@@ -2006,7 +1962,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
         "You perform under pressure, and surprisingly well. What others need three weeks for, you pull off in three days — that's a real skill.",
       cost: "It doesn't catch up with you on this exam, but the next one that builds on it. And in oral exams, where material from last semester is assumed knowledge.",
       featureTitle: "Octa's study plan with built-in spaced review",
-      code: 'RHYTHM',
+      kennung: 'RHYTHM',
     },
   };
 
@@ -2959,13 +2915,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
           An <button class="lt-link" type="button" onclick="openWaitlist()">Android version</button>
           is in the works.
         </p>
-        <div class="lt-codebox">
-          <div class="lt-label">Your free month as ${p.short}</div>
-          <div class="lt-code" id="thecode">${p.code}</div>
-          <button class="lt-copy" type="button" onclick="copyCode()">Copy code</button>
-        </div>
         <a class="btn lt-btn-block" href="${storeLink(fach)}" target="_blank" rel="noopener"
-           onclick="armShare();if(window.plausible)plausible('store_klick',{props:{code:'${p.code}',fach:fach}})">Get Octa on the App Store</a>
+           onclick="armShare();if(window.plausible)plausible('store_klick',{props:{profil:'${p.kennung}',fach:fach}})">Get Octa on the App Store</a>
         <p class="lt-fine"><a class="lt-link" href="/en/app/">See everything Octa can do →</a></p>
       </div>
 
@@ -2986,7 +2937,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
            <input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com">
            <label for="exam">Next exam (optional)</label>
            <input id="exam" type="date">
-           <button class="btn btn--ghost lt-btn-block" type="button" onclick="sendMail('${p.code}')">Send plan</button>
+           <button class="btn btn--ghost lt-btn-block" type="button" onclick="sendMail('${p.kennung}')">Send plan</button>
            <p class="lt-fine">Used only for the plan and reminders about your exam. Unsubscribe any time.</p>
          </div>`
       : '';
@@ -3258,16 +3209,8 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     if (e.target.id === 'waitlist') closeWaitlist();
   });
 
-  function copyCode() {
-    const code = el('thecode').textContent;
-    navigator.clipboard.writeText(code).then(() => {
-      const b = document.querySelector('.lt-copy');
-      b.textContent = 'Copied';
-      setTimeout(() => (b.textContent = 'Copy code'), 1800);
-    });
-  }
 
-  function sendMail(code) {
+  function sendMail(kennung) {
     const mail = el('mail').value.trim();
     if (!/^\S+@\S+\.\S+$/.test(mail)) {
       el('mail').style.borderColor = '#E5177B';
@@ -3277,7 +3220,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
     const payload = {
       email: mail,
       pruefung: el('exam').value || null,
-      profil: code,
+      profil: kennung,
       plattform: isIOS ? 'ios' : 'andere',
       antworten: picks,
     };
